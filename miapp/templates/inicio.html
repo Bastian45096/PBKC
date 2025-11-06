@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <h1>Prueba</h1>
+
+  
+    <h2>Tareas</h2>
+    <ul>
+        {% for tarea in tareas %}
+            <li>
+                {{ tarea.Titulo_Tarea }} - {{ tarea.Descripcion_Tarea }} - {{ tarea.estado }}
+            </li>
+        {% empty %}
+            <li>No hay tareas disponibles.</li>
+        {% endfor %}
+    </ul>
+
+    
+    <h2>Ingresar nueva tarea</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }} 
+        <button type="submit">Guardar tarea</button>
+    </form>
+
+</body>
+</html>
